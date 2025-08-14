@@ -1,0 +1,141 @@
+# tic-tac-toe game
+
+import random
+
+board = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+possible_numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+
+def make_board(board):
+    for row in range(3):
+        print(("+" + "-------") * 3 + "+")
+        print(("|" + " " * 7) * 3 + "|")
+        middle = ""
+        for column in range(3):
+            middle += "|" + "   " + str(board[row][column]) + "   "
+        middle += "|"
+        print(middle)
+        print(("|" + " " * 7) * 3 + "|")
+    print(("+" + "-------") * 3 + "+")
+
+
+make_board(board)
+
+
+def change_board(num, turn):
+    num -= 1
+    if num == 0:
+        board[0][0] = turn
+    elif num == 1:
+        board[0][1] = turn
+    elif num == 2:
+        board[0][2] = turn
+    elif num == 3:
+        board[1][0] = turn
+    elif num == 4:
+        board[1][1] = turn
+    elif num == 5:
+        board[1][2] = turn
+    elif num == 6:
+        board[2][0] = turn
+    elif num == 7:
+        board[2][1] = turn
+    elif num == 8:
+        board[2][2] = turn
+
+
+turn_counter = 0
+leave_loop = False
+
+
+def victory_for(board):
+    global leave_loop
+    # y-axis
+    if (board[0][0] == "X" and board[1][0] == "X" and board[2][0] == "X"):
+        leave_loop = True
+        print("Too bad, the computer won!")
+    elif (board[1][0] == "X" and board[1][1] == "X" and board[1][2] == "X"):
+        leave_loop = True
+        print("Too bad, the computer won!")
+    elif (board[2][0] == "X" and board[2][1] == "X" and board[2][2]) == "X":
+        leave_loop = True
+        print("Too bad, the computer won!")
+    elif board[0][0] == "O" and board[1][0] == "O" and board[2][0] == "O":
+        leave_loop = True
+        print("You won!")
+    elif board[1][0] == "O" and board[1][1] == "O" and board[1][2] == "O":
+        leave_loop = True
+        print("You won!")
+    elif board[2][0] == "O" and board[2][1] == "O" and board[2][2] == "O":
+        leave_loop = True
+        print("You won!")
+    # x-axis wins
+    elif board[0][0] == "X" and board[0][1] == "X" and board[2][2] == "X":
+        leave_loop = True
+        print("Too bad, the computer won!")
+    elif board[0][1] == "X" and board[1][1] == "X" and board[2][1] == "X":
+        leave_loop = True
+        print("Too bad, the computer won!")
+    elif board[0][2] == "X" and board[1][2] == "X" and board[2][2] == "X":
+        leave_loop = True
+        print("Too bad, the computer won!")
+    elif board[0][0] == "O" and board[0][1] == "O" and board[2][2] == "O":
+        leave_loop = True
+        print("You won!")
+    elif board[0][1] == "O" and board[1][1] == "O" and board[2][1] == "O":
+        leave_loop = True
+        print("You won!")
+    elif board[0][2] == "O" and board[1][2] == "O" and board[2][2] == "O":
+        leave_loop = True
+        print("You won!")
+    # diagonal wins
+    elif board[0][0] == "X" and board[1][1] == "X" and board[2][2] == "X":
+        leave_loop = True
+        print("Too bad, the computer won!")
+    elif board[0][2] == "X" and board[1][1] == "X" and board[2][0] == "X":
+        leave_loop = True
+        print("Too bad, the computer won!")
+    elif board[0][0] == "O" and board[1][1] == "O" and board[2][2] == "O":
+        leave_loop = True
+        print("You won!")
+    elif board[0][2] == "O" and board[1][1] == "O" and board[2][0] == "O":
+        leave_loop = True
+        print("You won!")
+
+
+victory_for(board)
+
+
+def play_game():
+    global turn_counter, leave_loop
+    # player turn
+    while leave_loop == False:
+        if (turn_counter % 2 == 0):
+            make_board(board)
+            user_move = int(input("Enter your move (1-9):"))
+            if 1 <= user_move <= 9:
+                change_board(user_move, "O")
+                possible_numbers.remove(user_move)
+                turn_counter += 1
+            else:
+                print("That is not an available space, try again")
+        else:
+            while (True):
+                game_choice = random.choice(possible_numbers)
+                print("The computer picked:", game_choice)
+                if game_choice in possible_numbers:
+                    change_board(game_choice, "X")
+                    possible_numbers.remove(game_choice)
+                    turn_counter += 1
+                break
+
+        make_board(board)
+        victory_for(board)
+
+
+play_game()
